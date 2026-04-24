@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantenimiento de Equipos – Subestaciones | Energía de Pereira</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0f1a;--surface:#111827;--card:#141e2e;--accent:#f59e0b;--accent2:#38bdf8;--accent3:#34d399;--danger:#f87171;--text:#e2e8f0;--muted:#64748b;--border:#1e2d45}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(245,158,11,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(56,189,248,.06) 0%,transparent 55%);pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 24px 80px}
+  header{padding:56px 0 40px;border-bottom:1px solid var(--border);margin-bottom:48px;display:flex;flex-direction:column;gap:8px}
+  .tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:4px;width:fit-content}
+  .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,7vw,88px);line-height:.95;color:#fff}
+  h1 span{color:var(--accent)}
+  .meta{font-size:13px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:4px}
+  /* BANNERS */
+  .banner{border-radius:12px;padding:20px 28px;margin-bottom:18px}
+  .banner-danger{background:linear-gradient(135deg,rgba(248,113,113,.08),rgba(248,113,113,.03));border:1px solid rgba(248,113,113,.3)}
+  .banner-yellow{background:linear-gradient(135deg,rgba(251,191,36,.07),rgba(251,191,36,.02));border:1px solid rgba(251,191,36,.3)}
+  .banner-blue{background:linear-gradient(135deg,rgba(56,189,248,.07),rgba(56,189,248,.02));border:1px solid rgba(56,189,248,.3);display:flex;gap:14px;align-items:center}
+  .banner h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+  .banner-danger h3{color:var(--danger)}
+  .banner-yellow h3{color:#fbbf24}
+  .banner p{font-size:13px;color:#cbd5e1;line-height:1.6}
+  .banner-blue p{font-size:13px;color:#cbd5e1;line-height:1.55}
+  .banner-blue strong{color:#38bdf8}
+  .priorities{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}
+  .pri{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500}
+  .pri-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:13px;flex-shrink:0}
+  .p1 .pri-num{background:var(--danger);color:#fff}
+  .p2 .pri-num{background:var(--accent);color:#000}
+  .p3 .pri-num{background:var(--accent2);color:#000}
+  .epp-global-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .epp-global-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#cbd5e1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+  .epp-global-item.hl{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.06);font-weight:500}
+  /* SECTION TITLE */
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  /* CARD */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent-color,var(--accent));box-shadow:0 16px 48px -12px rgba(0,0,0,.5),0 0 0 1px var(--accent-color,var(--accent))}
+  .card-head{padding:22px 22px 16px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid var(--border);position:relative}
+  .card-head::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-color,var(--accent))}
+  .card-icon{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--border)}
+  .card-meta{flex:1}
+  .card-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent-color,var(--accent));letter-spacing:.15em;margin-bottom:3px}
+  .card-title{font-size:14px;font-weight:600;color:#fff;line-height:1.35}
+  .card-body{padding:16px 22px 20px}
+  .tasks-preview{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .tasks-preview li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#94a3b8;line-height:1.4}
+  .tasks-preview li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent-color,var(--accent));flex-shrink:0;margin-top:5px}
+  .card-footer{padding:12px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .badge{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;padding:3px 8px;border-radius:4px;border:1px solid;font-weight:500}
+  .badge-consig{color:var(--danger);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.07)}
+  .badge-field{color:var(--accent3);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}
+  .badge-water{color:var(--accent2);border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.07)}
+  .badge-new{color:#c084fc;border-color:rgba(192,132,252,.35);background:rgba(192,132,252,.07)}
+  .more-btn{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;transition:color .2s}
+  .card:hover .more-btn{color:var(--accent-color,var(--accent))}
+  .more-btn::after{content:'→'}
+  .new-label{position:absolute;top:10px;right:10px;font-size:9px;font-family:'DM Mono',monospace;letter-spacing:.1em;padding:2px 6px;border-radius:4px;background:rgba(192,132,252,.2);color:#c084fc;border:1px solid rgba(192,132,252,.3)}
+  /* MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto}
+  .overlay.open{display:flex}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:100%;max-width:760px;position:relative;animation:slideUp .3s ease;overflow:hidden;margin:auto}
+  @keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .modal-stripe{height:5px;background:var(--modal-color,var(--accent))}
+  .modal-head{padding:28px 32px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:16px}
+  .modal-icon{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border);flex-shrink:0}
+  .modal-info{flex:1}
+  .modal-num{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--modal-color,var(--accent));margin-bottom:4px}
+  .modal-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.02em;color:#fff;line-height:1}
+  .modal-sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .close-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s,color .2s;flex-shrink:0}
+  .close-btn:hover{background:rgba(248,113,113,.15);color:var(--danger)}
+  .modal-body{padding:28px 32px 32px;display:flex;flex-direction:column;gap:24px}
+  .section-block h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--modal-color,var(--accent));margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .section-block h4::before{content:'';width:3px;height:14px;background:var(--modal-color,var(--accent));border-radius:2px;flex-shrink:0}
+  .task-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .task-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#cbd5e1;line-height:1.55;padding:8px 12px;background:rgba(255,255,255,.02);border-radius:8px;border:1px solid var(--border)}
+  .task-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--modal-color,var(--accent));background:rgba(255,255,255,.05);border-radius:4px;padding:2px 6px;flex-shrink:0;margin-top:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:11px;font-family:'DM Mono',monospace;padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:#94a3b8}
+  .chip.hl{color:var(--modal-color,var(--accent));border-color:var(--modal-color,var(--accent));background:rgba(255,255,255,.05)}
+  .alert-box{padding:14px 16px;border-radius:10px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.06);font-size:12px;color:#fca5a5;display:flex;gap:10px;align-items:flex-start;line-height:1.55}
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .checklist li{font-size:13px;color:#cbd5e1;display:flex;align-items:center;gap:8px;line-height:1.4}
+  .checklist li::before{content:'✅';font-size:13px;flex-shrink:0}
+  .epp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+  .epp-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;background:rgba(255,255,255,.03);border-radius:10px;border:1px solid var(--border);text-align:center}
+  .epp-item span:first-child{font-size:22px}
+  .epp-item span:last-child{font-size:11px;color:#94a3b8;line-height:1.3}
+  @media(max-width:600px){.modal-head{padding:20px}.modal-body{padding:20px}.modal-title{font-size:22px}.epp-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">DIS.SUB.PR05 · Versión 03 Actualizada</div>
+  <h1>Mantenimiento<br><span>Subestaciones</span></h1>
+  <div class="meta">Energía de Pereira · Grupo Mantenimiento Plantas y S/E · 17 procedimientos</div>
+</header>
+
+<!-- PRIORIDADES -->
+<div class="banner banner-danger" style="margin-bottom:18px">
+  <div style="display:flex;gap:16px;align-items:flex-start">
+    <div style="font-size:28px;flex-shrink:0">⚡</div>
+    <div>
+      <h3>Orden de Prioridades – 5 Reglas de Oro</h3>
+      <p>Antes de cualquier intervención: <strong>Corte visible · Bloqueo/condenación · Verificación ausencia de tensión · Puesta a tierra · Señalización del área.</strong> Verificar también la conexión a tierra de todos los equipos: estructuras metálicas, gabinetes de control, cargadores rectificadores, banco de baterías, seccionadores y sus gabinetes.</p>
+      <div class="priorities">
+        <div class="pri p1"><div class="pri-num">1</div>Seguridad de las personas y la vida</div>
+        <div class="pri p2"><div class="pri-num">2</div>Seguridad de los equipos</div>
+        <div class="pri p3"><div class="pri-num">3</div>Continuidad del servicio</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EPP -->
+<div class="banner banner-yellow" style="margin-bottom:18px">
+  <h3>🦺 EPP Obligatorio General</h3>
+  <div class="epp-global-grid">
+    <div class="epp-global-item hl">🧥 Dotación ignífuga Cat. 3 / Overol ignífugo (donde aplique)</div>
+    <div class="epp-global-item">⛑️ Casco dieléctrico con barbuquejo 3 puntos</div>
+    <div class="epp-global-item">🥾 Botas dieléctricas antideslizantes</div>
+    <div class="epp-global-item">🧤 Guantes de vaqueta / Hycrom</div>
+    <div class="epp-global-item">🎧 Tapa oídos de copas siliconados</div>
+    <div class="epp-global-item">🦺 Cinturón de riata y hebilla plástica</div>
+    <div class="epp-global-item">🧤 Guantes de nitrilo (aceites / baterías)</div>
+    <div class="epp-global-item">😷 Careta de gases (banco de baterías)</div>
+    <div class="epp-global-item">😷 Tapabocas (llenado SF₆)</div>
+    <div class="epp-global-item hl">🔗 Arnés cuerpo completo + línea de vida (alturas / espacios confinados)</div>
+  </div>
+</div>
+
+<!-- COMUNICACIONES -->
+<div class="banner banner-blue" style="margin-bottom:48px">
+  <span style="font-size:26px;flex-shrink:0">📻</span>
+  <p><strong>Comunicación permanente con Centro de Control:</strong> En todo momento durante la ejecución de actividades de mantenimiento se debe mantener comunicación activa con el Centro de Control a través del <strong>radioteléfono</strong>, IP o celular según el protocolo DIS.SUB.I01. Reportar inicio, novedades y finalización de cada actividad.</p>
+</div>
+
+<div class="section-title">Equipos del procedimiento</div>
+<div class="grid" id="grid"></div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-stripe" id="modal-stripe"></div>
+    <div class="modal-head">
+      <div class="modal-icon" id="modal-icon"></div>
+      <div class="modal-info">
+        <div class="modal-num" id="modal-num"></div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const EQ = [
+  {num:"6.1",icon:"🔌",title:"Transformadores",color:"#f59e0b",sub:"Requiere consignación para actividades con parte activa",badge:"badge-consig",badgeText:"Consignación",
+   preview:["Revisión general: nivel de aceite, empaquetaduras y tornillería","Prueba válvula de sobrepresión y relé Buchholz","Verificación indicadores de temperatura y nivel","Conmutadores bajo carga (Pavas y Naranjito)"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Verificar visualmente el nivel de aceite en el visor del tanque de expansión (marcación 25). Detectar fugas en radiadores, válvulas, bujes y acoples."},
+      {n:"02",t:"Ajuste general con torquímetro de la tornillería del transformador y sus conexiones AT y BT (bajo consignación)."},
+      {n:"03",t:"Prueba a válvula de sobrepresión: accionar microswitche manualmente, verificar alarma y disparo en el relé de protección."},
+      {n:"04",t:"Prueba al relé Buchholz: verificación mecánica presionando vástago y verificación eléctrica forzando contactos de alarma y disparo."},
+      {n:"05",t:"Indicador de nivel de aceite: forzar aguja a máximo/mínimo y verificar señal de alarma por bajo nivel."},
+      {n:"06",t:"Indicador de temperatura de aceite: desplazar aguja por los 4 contactos y verificar alarma y disparo."},
+      {n:"07",t:"Indicador de temperatura de devanados: verificar arranque y parada de la ventilación forzada."},
+      {n:"08",t:"Revisión de bujes AT y BT: comprobar fugas, aislamiento sulfatado, porcelanas rotas o fisuradas. Ajuste de tornillería o cambio de empaquetadura."},
+      {n:"09",t:"Ajuste de cables de control en caja de comando. Cambiar cables con deterioro en el aislamiento."},
+      {n:"10",t:"Trampa de aceite: evidenciar agua y basura; evacuación manual o con motobomba. Disposición Respel."},
+      {n:"11",t:"Limpieza general exterior: cuba, radiadores, tanque de expansión, bujes y cajas de control con agua y jabón."},
+      {n:"12",t:"Conmutadores bajo carga (transformadores Pavas y Naranjito): revisar y ajustar el conmutador conforme a instrucciones del fabricante y registrar posición actual."}
+    ]},
+    {title:"Herramientas",chips:["Detector de tensión","Tierras portátiles + pértiga escopeta","Torquímetro","Juego de llaves y copas","Kit derrame de aceites","Alcohol industrial","Paños Wypall"]},
+    {title:"Condición Ambiental",alert:"Existe riesgo de derrame menor de aceite. Se requiere kit de derrame de aceites disponible en sitio."}
+  ]},
+  {num:"6.2",icon:"💨",title:"Interruptores SF6 a 33 kV",color:"#38bdf8",sub:"Gas SF₆ — tapabocas en llenado · Pruebas con equipo ISA propio",badge:"badge-consig",badgeText:"Consignación",
+   preview:["Inspección visual de polos, estructura y gabinete de control","Revisión mecanismo de accionamiento: resortes, bielas, piñones","Pruebas eléctricas con equipo ISA (personal propio)","Revisión y recarga de presión SF₆ — llevar equipo si no hay manómetro"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Inspección visual general: polos, estructura de soporte, gabinete de control. Verificar fugas SF₆, conectores, cableado, tornillería."},
+      {n:"02",t:"Revisión mecanismo: resortes, bielas, piñones, engranajes. Engrase con grasa de litio si es necesario (consignado)."},
+      {n:"03",t:"Inspección gabinete: ajuste conexiones eléctricas, estado cableado, motor de carga, escobillas, fusibles, pulsadores, selectores, Breakers. Verificar conexión a tierra de estructura y gabinete."},
+      {n:"04",t:"Revisar voltajes 120VDC–125VDC. Revisar conectores entrada/salida. Puntos calientes: lijar, cambiar tornillería completa y reajustar."},
+      {n:"05",t:"Limpieza general: polos, estructura, gabinete. Verificar estado de porcelanas (grietas, quebraduras)."},
+      {n:"06",t:"Prueba eléctrica desde relé 7SJ64: botón control → I (cerrar) u O (abrir) → Enter → verificar bandera indicadora."},
+      {n:"07",t:"Prueba mecánica: pulsador I (cerrar) u O (abrir) en la parte frontal del interruptor."},
+      {n:"08",t:"Cargar resorte: palanca horaria hasta trinquete. Para descargar: presionar I (cierre)."},
+      {n:"09",t:"Revisión de presión SF₆: comparar con placa de datos. Para interruptores SIN manómetro: llevar equipo de inyección y cilindro de SF₆ para medir con medidor portátil (se pierde pequeña cantidad de gas en cada medición)."},
+      {n:"10",t:"Si hay presión baja: consignar, abrir interruptor y recargar lentamente hasta presión nominal. Verificar fugas con solución jabonosa."}
+    ]},
+    {title:"Pruebas Especializadas (equipo ISA — personal propio)",chips:["Resistencia de aislamiento","Resistencia de contactos","Tiempos cierre/apertura","Sincronismo de polos","Análisis de gas SF₆"]},
+    {title:"Condición Ambiental",alert:"Corregir en el menor tiempo posible las fugas de SF₆. Usar tapabocas obligatoriamente durante la inyección de gas."}
+  ]},
+  {num:"6.3",icon:"🔮",title:"Interruptores en Vacío a 33 kV",color:"#a78bfa",sub:"Sin medidor; cámara de vacío reemplazable · Equipo ISA propio",badge:"badge-consig",badgeText:"Consignación",
+   preview:["Inspección visual de polos, estructura y gabinete","Revisión mecanismo accionamiento y engrase partes móviles","Pruebas eléctricas con equipo ISA propio","Verificación anclaje base de concreto"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Inspección visual general: polos, estructura soporte, gabinete control. Verificar fugas aceite, conectores, cableado, tornillería."},
+      {n:"02",t:"Revisión mecanismo: resortes, bielas, piñones, engranajes. Verificar operatividad y tensión/distensión del resorte. Engrase con grasa de litio (consignado)."},
+      {n:"03",t:"Inspección gabinete: ajuste conexiones, cableado, motor carga, escobillas, fusibles, selectores, voltajes 120VDC–125VDC. Verificar conexión a malla de puesta a tierra."},
+      {n:"04",t:"Puntos calientes en conectores: lijar conector y paleta, cambiar tornillería completa."},
+      {n:"05",t:"Verificar anclaje estructura metálica – base de concreto: pernos y ajuste (cada operación ejerce fuerza sobre la base)."},
+      {n:"06",t:"Limpieza general: polos, estructura, gabinete. Inspeccionar porcelanas por grietas o quebraduras."},
+      {n:"07",t:"Pruebas eléctricas con equipo ISA (personal propio) y mecánicas con relé 7SJ64 y pulsadores frontales I/O."},
+      {n:"08",t:"Carga del resorte: palanca horaria hasta trinquete; descarga: botón I (cierre)."}
+    ]},
+    {title:"Pruebas Especializadas (equipo ISA — personal propio)",chips:["Resistencia de aislamiento","Resistencia de contactos","Tiempos cierre/apertura","Equipo ISA"]}
+  ]},
+  {num:"6.4",icon:"⚙️",title:"Interruptores en Vacío a 13,2 kV",color:"#34d399",sub:"Botella de vacío reemplazable · Equipo ISA propio",badge:"badge-consig",badgeText:"Consignación + Extraído",
+   preview:["Revisión tulipas: limpieza, engrase, calentamiento","Cámara de vacío: sin medidor, reemplazable","Engrasar tulipas con pasta antigarrotante de cobre","Pruebas eléctricas con equipo ISA propio"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Revisión visual general de todos los componentes del equipo (bajo consignación)."},
+      {n:"02",t:"Revisar tulipas: limpieza, engrase. Verificar ajuste, calentamiento, deformación de material y quemaduras por mal contacto."},
+      {n:"03",t:"Cámara de vacío: si falla, retirar y cambiar por una nueva. En algunos casos se requiere cambiar el polo completo."},
+      {n:"04",t:"Revisión mecanismo: resortes, bielas, piñones, engranajes. Engrase de partes móviles."},
+      {n:"05",t:"Inspección gabinete: ajuste conexiones, cableado, motor carga, escobillas, fusibles, pulsadores, selectores, Breakers. Voltajes 120VDC–125VDC. Verificar conexión a malla de puesta a tierra de la celda."},
+      {n:"06",t:"Limpieza general polos, brazos y gabinete. Limpiar brazos (parte aislante y parte en cobre)."},
+      {n:"07",t:"Verificar botellas de vacío: deterioros, grietas, quebraduras, cambio de color."},
+      {n:"08",t:"Engrasar tulipas con pasta antigarrotante base cobre para mejorar conectividad del contacto."},
+      {n:"09",t:"Pruebas eléctricas con equipo ISA (personal propio), interruptor abierto y extraído. Pruebas mecánicas con pulsadores frontales I/O."},
+      {n:"10",t:"Carga del resorte: palanca horaria hasta trinquete; descarga con botón I para cierre."}
+    ]},
+    {title:"Pruebas Especializadas (equipo ISA — personal propio)",chips:["Resistencia de aislamiento","Resistencia de contactos","Tiempos cierre/apertura","Equipo ISA"]}
+  ]},
+  {num:"6.5",icon:"🏗️",title:"Celdas de Interruptores a 13,2 kV",color:"#fb923c",sub:"Interruptor extraído · Revisión oxidación y pintura incluida",badge:"badge-consig",badgeText:"Consignación + Extraído",
+   preview:["Revisión y limpieza celda completa (puerta, paredes, piso, techo)","Revisión de oxidación y retoques de pintura anticorrosiva","Contactos fijos con azul de Prusia para medir conectividad","Verificación microswitches de posición del interruptor"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Revisión visual general de la celda: puerta, paredes, piso, techo, rieles y cortinas. Limpieza general con agua, jabón y trapos."},
+      {n:"02",t:"Revisión de oxidación en estructura y paredes de la celda. Aplicar retoques de pintura anticorrosiva donde se requiera."},
+      {n:"03",t:"Revisión sistema de cortina (bajo consignación con interruptor extraído): pruebas cierre/apertura y revisión de enclavamiento."},
+      {n:"04",t:"Contactos fijos con barra energizada: inspección visual levantando cortina cuidadosamente. Buscar deformaciones, quemaduras o saltos por corriente."},
+      {n:"05",t:"Contactos fijos con barra des-energizada: limpiar con agua, jabón y trapo. Ajustar, engrasar con pasta antigarrotante de cobre."},
+      {n:"06",t:"Comprobar conectividad: aplicar azul de Prusia en tulipa del interruptor, introducirlo, extraer y verificar hasta dónde pintó en el contacto fijo."},
+      {n:"07",t:"Revisar, ajustar y engrasar piso y riel de desplazamiento. Verificar nivel del piso y deformaciones. Engrase de cortinas, bielas y rodamientos."},
+      {n:"08",t:"Verificar microswitches de posición (prueba, servicio, extraído): comprobar continuidad que abren y cierran."},
+      {n:"09",t:"Si no hay tensión en puntas de salida: verificar enclavamientos del seccionador de puesta a tierra. Verificar estado y ajuste de la puerta de la celda y conector Harting."}
+    ]}
+  ]},
+  {num:"6.6",icon:"✂️",title:"Seccionadores 33 kV",color:"#e879f9",sub:"Línea · Barra · Trafo · Bypass · Acople — ajuste de transmisión incluido",badge:"badge-consig",badgeText:"Consignación",
+   preview:["Limpieza y ajuste tornillería de polos de porcelana","Engrase de contactos fijos y móviles con pasta antigarrotante cobre","Ajuste y engrase de la transmisión del seccionador (bielas, ejes)","Revisión cámara apagachispas, motor y escobillas"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Limpieza general de los polos de porcelana con agua, jabón, trapo y esponja. Ajuste general de tornillería."},
+      {n:"02",t:"Limpieza con lija, ajuste y engrase de contactos fijos y móviles con pasta antigarrotante base cobre."},
+      {n:"03",t:"Revisar ajuste del contacto móvil respecto al fijo. Verificar quemaduras, deformaciones y desgaste uniforme por arco eléctrico."},
+      {n:"04",t:"Inspeccionar brazo del contacto móvil: limpio, ajustado y derecho."},
+      {n:"05",t:"Ajuste y engrase de la transmisión del seccionador: bielas, ejes de transmisión, articulaciones y acoples mecánicos que transfieren el movimiento del mando a los polos."},
+      {n:"06",t:"Pruebas de cierre/apertura manual con palanca de accionamiento (izquierda a derecha) y eléctrica si es motorizado."},
+      {n:"07",t:"Calibración de cierre/apertura si es necesario, accionando la graduación en las bielas con herramienta de mano."},
+      {n:"08",t:"Limpieza caja de comandos (motorizado) con agua y jabón. Ajuste borneras y revisión cableado. Verificar aterrizaje del gabinete de control."},
+      {n:"09",t:"Revisar terminales, motor y escobillas. Revisar microswitches con prueba de continuidad. Revisar mazorca de contactos, pulsadores, selectores."},
+      {n:"10",t:"Revisar cámara apagachispas (parte superior): ajustar tornillería, limpiar, verificar estado, aislamiento y palanca. Cambiar palancas deterioradas."},
+      {n:"11",t:"Revisar tornillería general; cambiar si presenta oxidación o deterioro."}
+    ]}
+  ]},
+  {num:"6.7",icon:"🔩",title:"Barrajes",color:"#fbbf24",sub:"Des-energizado y aterrizado en ambos extremos del tramo",badge:"badge-consig",badgeText:"Consignación",
+   preview:["Verificar barraje des-energizado y aterrizado en ambos extremos","Revisión, ajuste y limpieza general del barraje","Inspección visual de conectores: limpiar y ajustar tornillería","Cambiar conectores quemados o fisurados"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Verificar que el barraje a intervenir se encuentra des-energizado y aterrizado en ambos extremos del tramo a trabajar."},
+      {n:"02",t:"Revisión, ajuste y limpieza del barraje en general usando agua, jabón, trapos y herramienta de mano."},
+      {n:"03",t:"Inspección visual de conectores: limpiar, ajustar tornillería. Cambiar conectores quemados o fisurados si es necesario."},
+      {n:"04",t:"Revisión, limpieza y ajuste de tornillería en general; cambiar piezas por oxidación o deterioro si es requerido."}
+    ]}
+  ]},
+  {num:"6.8",icon:"🔋",title:"Plantas de Emergencia Diésel",color:"#f97316",sub:"Desconectar cargador antes del encendido · Operación por 30 minutos",badge:"badge-field",badgeText:"Campo",
+   preview:["Verificar niveles: agua radiador, aceite motor y ACPM","Cambio de aceite y filtros según horas de uso","DESCONECTAR cargador de baterías antes de encender la planta","Encender 30 min y medir tensión/corriente en totalizador"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Revisión general, ajuste y limpieza con agua, jabón, trapos y herramienta de mano."},
+      {n:"02",t:"Verificar nivel de agua del radiador (nivel a ras de la tapa). Cambio total del agua o usar líquido refrigerante para prevenir oxidación."},
+      {n:"03",t:"Verificar nivel y estado del aceite con varilla indicadora (viscosidad y color). Cambiar aceite y filtros por horas de uso o tiempo de estadía."},
+      {n:"04",t:"Verificar nivel de ACPM en tanque de almacenamiento (mirilla de nivel o palo por tapón superior)."},
+      {n:"05",t:"Verificar tensión en bornes de batería con medidor CC. Medir nivel de electrolito con densímetro (zona roja = requiere agua desmineralizada)."},
+      {n:"06",t:"Revisar cargador de baterías: medir tensión de salida y verificar funcionamiento del switch ON-OFF."},
+      {n:"07",t:"Revisar cables, conexiones, switches, pulsadores y selectores. Medir tensión entre fases y con respecto a tierra."},
+      {n:"08",t:"ANTES DE ENCENDER: desconectar el cargador de baterías para evitar daños en el mismo durante el arranque y operación de la planta."},
+      {n:"09",t:"Encender la planta. Revisar visualmente: voltímetro, amperímetro, frecuencímetro y contador de horas de servicio."},
+      {n:"10",t:"Revisar visualmente: fugas de aceite, agua o combustible. Revisar filtros de aceite, aire y combustible. Limpiar filtro de aire con aire a presión."},
+      {n:"11",t:"Limpieza general del cuarto (paredes, piso, techo) con agua y jabón."},
+      {n:"12",t:"Encender por 30 minutos y verificar buen funcionamiento. Medir tensión y corriente a la salida del totalizador y comparar con equipos de medida de la planta."}
+    ]},
+    {title:"Punto Crítico",alert:"SIEMPRE desconectar el cargador de baterías ANTES de encender la planta de emergencia para evitar daños al cargador. El tiempo de encendido estándar es de 30 minutos."}
+  ]},
+  {num:"6.9",icon:"⚡",title:"Banco de Baterías",color:"#4ade80",sub:"Protocolo de ingreso al cuarto con extractores activados",badge:"badge-field",badgeText:"Campo",
+   preview:["Protocolo de ingreso: extractores activos antes de entrar","Retiro de sulfato en bornes con cepillo plástico","Medición electrolito con densímetro y voltaje por celda","Verificar aterrizaje de estructura metálica del banco y cargador"],
+   sections:[
+    {title:"Actividades Principales",tasks:[
+      {n:"01",t:"Iniciar con protocolo de ingreso al cuarto: apertura de puerta de ingreso y accionamiento de extractores."},
+      {n:"02",t:"Limpieza general exterior de cada batería y estructura de soporte con agua, jabón y trapo."},
+      {n:"03",t:"Revisar y ajustar conexiones entre banco de baterías y cargador. Cuidado con cortocircuitos entre fases."},
+      {n:"04",t:"Revisión, ajuste y limpieza de bornes y platinas de conexión. Retirar sulfato con cepillo plástico de cerdas duras."},
+      {n:"05",t:"Medición del nivel de electrolito con densímetro; agregar agua destilada hasta nivel medio en las que lo requieran."},
+      {n:"06",t:"Medir voltaje de cada batería con voltímetro CC (positivo con positivo, negativo con negativo) y comparar con placa de datos."},
+      {n:"07",t:"Medir voltaje total de salida del banco. Verificar conexión a tierra de la estructura metálica del banco de baterías y del cargador rectificador."},
+      {n:"08",t:"Revisar iluminación y funcionamiento del extractor."},
+      {n:"09",t:"Revisión del cargador: fusibles (continuidad), cables de control, conexiones en borneras, selectores, pulsadores, equipos de medición."},
+      {n:"10",t:"Revisar cables de fuerza y transformadores CA-CC: cables deteriorados, falla en aislamiento o quemaduras."},
+      {n:"11",t:"Revisar bobinas por cortos, sobrecalentamientos u otro deterioro. Limpieza general del gabinete del cargador."}
+    ]},
+    {title:"Condición Crítica",alert:"Uso obligatorio de careta de gases y guantes Hycron largos. Verificar aterrizaje correcto de la estructura metálica del banco y del cargador rectificador antes de cualquier intervención."}
+  ]},
+  {num:"6.10",icon:"🌊",title:"Desarenado Bocatoma Belmonte",color:"#22d3ee",sub:"Coordinado con parada de generación PCH Belmonte",badge:"badge-water",badgeText:"Agua / Civil",
+   preview:["Cerrar compuertas bocatoma, dejar 4 cañas de agua","Instalar chicharra; abrir compuerta desarenador al 100%","Esperar evacuación de sedimento por canal de excesos","Repetir ciclos hasta tanque limpio; normalizar flujo"],
+   sections:[
+    {title:"Procedimiento Paso a Paso",tasks:[
+      {n:"01",t:"Coordinación con centro de control, bocatoma Belmonte, tanque Belmonte y PCH Belmonte. Cerrar compuertas, dejando 4 cañas de agua sobre el canal."},
+      {n:"02",t:"Trasladar al desarenador: chicharra/diferencial, cadena, pala, escalera, manilas, línea de vida, arnés de cuerpo completo y gancho largo."},
+      {n:"03",t:"Instalar la chicharra sobre la estructura de la compuerta del desarenador; abrir compuerta al 100%. Esperar evacuación total de sedimentos por canal de excesos."},
+      {n:"04",t:"Coordinar con bocatoma Belmonte y centro de control el cierre total de las compuertas de la bocatoma."},
+      {n:"05",t:"Cerrar la compuerta del tanque desarenador al 100% utilizando la chicharra."},
+      {n:"06",t:"Solicitar a bocatoma Belmonte y centro de control que abran compuertas y coloquen 4 cañas de agua sobre el canal."},
+      {n:"07",t:"Esperar que se llene nuevamente el tanque desarenador."},
+      {n:"08",t:"Abrir nuevamente la compuerta del tanque desarenador hasta desocuparlo. Repetir ciclo hasta que el tanque quede completamente limpio."},
+      {n:"NOTA",t:"Si el taco de basura no se expulsa: descender al canal de excesos con arnés, línea de vida, escalera, pala y gancho. Usar traje fontanero, tapabocas y monogafas para retiro manual."}
+    ]}
+  ]},
+  {num:"6.11",icon:"💧",title:"Desarenado Tanque Belmonte",color:"#0ea5e9",sub:"Unidades de generación paradas como condición inicial obligatoria",badge:"badge-water",badgeText:"Agua / Civil",
+   preview:["Generación parada — condición obligatoria","Abrir compuerta central al 100% para desocupar tanque","Efecto de oleaje con remolino para remover sedimentos","Descenso manual si persisten sedimentos"],
+   sections:[
+    {title:"Procedimiento Paso a Paso",tasks:[
+      {n:"01",t:"Coordinar con bocatoma Belmonte y central para dejar 4 cañas de agua en el canal. IMPORTANTE: si hay mantenimiento en PCH Belmonte con tubería desocupada, NO ingresar agua a la tubería."},
+      {n:"02",t:"Con 4 cañas de agua y generación parada: abrir compuerta central al 100% y esperar que el tanque de carga se desocupe en su totalidad."},
+      {n:"03",t:"Con tanque desocupado (no de sedimentos): abrir entre 10% y 20% una de las dos compuertas laterales."},
+      {n:"04",t:"Cerrar la compuerta central lentamente hasta observar efecto de oleaje con remolino. El efecto remueve el sedimento y lo expulsa por la compuerta lateral abierta."},
+      {n:"05",t:"Repetir el ciclo según criterio del operador y cantidad de sedimento."},
+      {n:"06",t:"Si persisten residuos: descender al interior del tanque de carga con arnés, línea de vida, manila, pala, traje fontanero, monogafas, tapabocas, guantes y casco."},
+      {n:"07",t:"Con tanque limpio: coordinar con central y bocatoma para normalizar agua total en el canal e iniciar generación. Cerrar compuerta lateral. La compuerta central se llena lentamente si la tubería estaba desocupada."}
+    ]},
+    {title:"Condición Crítica",alert:"NUNCA ingresar agua a la tubería de carga si se están haciendo actividades de mantenimiento en PCH Belmonte y la tubería se encuentra desocupada. Riesgo de accidente grave."}
+  ]},
+  // NUEVOS
+  {num:"NUEVO",icon:"⚡",title:"Interruptores SF6 a 115 kV",color:"#c084fc",isNew:true,sub:"Alta tensión — Inspección estructural rigurosa + manejo ambiental SF₆",badge:"badge-new",badgeText:"Nuevo",
+   preview:["Inspección estructural: estructura metálica, columnas, pernos de anclaje","Revisión de polos e aisladores: grietas, tracking, contaminación","Sistema SF₆: presión, densidad, detección de fugas","Pruebas funcionales mecánicas y eléctricas (equipo ISA)"],
+   sections:[
+    {title:"1. Inspección Estructural y Mecánica",tasks:[
+      {n:"01",t:"Verificar: estructura metálica, columnas aislantes, pernos de anclaje, plataformas y escaleras. Revisar corrosión, fisuras y aflojamientos."},
+      {n:"02",t:"Revisar porcelana o polímero de los aisladores: grietas, tracking, contaminación. Limpieza externa con agua desmineralizada si aplica."},
+      {n:"⚠️",t:"Cualquier daño estructural INHABILITA el equipo inmediatamente."}
+    ]},
+    {title:"2. Sistema de Gas SF₆",tasks:[
+      {n:"03",t:"Verificar presión nominal vs placa de datos y densidad corregida por temperatura. Comprobar indicadores locales y señalización remota (alarma y bloqueo)."},
+      {n:"04",t:"Detección de fugas: detector portátil de SF₆ y solución jabonosa (complementario). Revisar: bridas, válvulas, juntas, tuberías internas."},
+      {n:"05",t:"Manejo ambiental: recuperación del gas con equipo especializado, uso de cilindros certificados. Registrar cantidad recuperada e inyectada. Cumplimiento ambiental obligatorio."},
+      {n:"⚠️",t:"Cualquier fuga debe corregirse ANTES de energizar."}
+    ]},
+    {title:"3. Mecanismo de Operación",tasks:[
+      {n:"06",t:"Inspección mecánica según tipo (resortes, hidráulico o neumático): verificar bielas, ejes, resortes, amortiguadores y topes mecánicos."},
+      {n:"07",t:"Lubricación: engrase de partes móviles y articulaciones con lubricantes recomendados por fabricante exclusivamente. Ajuste de tornillería con torque controlado."}
+    ]},
+    {title:"4. Gabinete de Control y Mando",tasks:[
+      {n:"08",t:"Inspección eléctrica: revisar borneras, contactores, relés auxiliares, fusibles y Breakers. Ajustar conexiones y verificar aislamiento de cableado."},
+      {n:"09",t:"Verificar alimentación DC (110/125 Vdc), cargadores de resorte y motores. Probar selectores local/remoto y bloqueos."}
+    ]},
+    {title:"5. Pruebas Funcionales (en consignación)",tasks:[
+      {n:"10",t:"Pruebas mecánicas: apertura manual, cierre manual, carga y descarga de mecanismo, verificación de banderas mecánicas."},
+      {n:"11",t:"Pruebas eléctricas: cierre y apertura desde gabinete local y desde sistema de control. Verificar señales de posición, alarmas y bloqueos."},
+      {n:"12",t:"Pruebas especializadas con equipo ISA (personal propio): tiempos de apertura y cierre, resistencia de contactos, resistencia de aislamiento, sincronismo de polos, análisis de gas SF₆."}
+    ]},
+    {title:"6. Normalización y Puesta en Servicio",items:["Confirmar presión SF₆ normal","Retiro de herramientas y tierras portátiles","Verificación de enclavamientos","Coordinación con Centro de Control","Energización controlada","Monitoreo postenergización"]},
+    {title:"Condición Ambiental",alert:"El SF₆ es un gas de efecto invernadero de alta potencia. La recuperación, el registro y la inyección deben hacerse con equipos certificados y cumpliendo la normativa ambiental vigente."}
+  ]},
+  {num:"NUEVO",icon:"🔭",title:"TCs y TPs (Transformadores de Medida)",color:"#f472b6",isNew:true,sub:"NUNCA abrir un secundario de TC energizado",badge:"badge-new",badgeText:"Nuevo",
+   preview:["Inspección del cuerpo: fisuras, golpes, sulfatación, tracking","TCs: cortocircuito correcto del secundario durante mantenimiento","TPs: revisar fusibles primarios y verificar tensión secundaria","Pruebas eléctricas con equipo ISA propio"],
+   sections:[
+    {title:"Inspección Visual General",tasks:[
+      {n:"01",t:"Verificar el cuerpo del transformador: fisuras, golpes, sulfatación, daños mecánicos. Revisar aislamiento (porcelana o resina): cambios de color, tracking."},
+      {n:"02",t:"Equipos con aceite: verificar nivel de aceite, ausencia de fugas, estado de sellos y empaques. Cualquier fuga activa requiere corrección antes de energizar."}
+    ]},
+    {title:"Mantenimiento TCs — Circuito Secundario (CRÍTICO)",tasks:[
+      {n:"03",t:"Verificar continuidad de secundarios de medición y protección. Confirmar correcta conexión a tierra de un punto del secundario y cortocircuito adecuado DURANTE el mantenimiento."},
+      {n:"04",t:"Revisar borneras: ajuste, deterioro del aislamiento, identificación correcta."},
+      {n:"⚠️",t:"NUNCA abrir un secundario de TC energizado. Riesgo de sobretensión y arco eléctrico fatal."}
+    ]},
+    {title:"Mantenimiento TCs — Circuito Primario",tasks:[
+      {n:"05",t:"Revisar bornes de entrada y salida, ajuste de tornillería, conectores sulfatados o quemados. Limpiar conectores y terminales. Aplicar grasa anticorrosiva si aplica."}
+    ]},
+    {title:"Mantenimiento TPs",tasks:[
+      {n:"06",t:"Inspección visual de aisladores, terminales y fusibles primarios (si existen). Verificar estado físico y calibre correcto. NUNCA retirar fusibles sin consignación."},
+      {n:"07",t:"Revisión de borneras secundarias, protección secundaria, fusibles secundarios. Verificar puesta a tierra del secundario e identificación correcta de fases y neutro."}
+    ]},
+    {title:"Pruebas Eléctricas y Funcionales (equipo ISA)",tasks:[
+      {n:"08",t:"TCs: medición de resistencia de devanados secundarios, continuidad del circuito, verificación de polaridad. Confirmar lecturas correctas en relés y equipos de medición."},
+      {n:"09",t:"TPs: medición de tensión secundaria (fase–fase / fase–neutro). Comparar tensión real vs nominal. Verificar correcta señal a relés y equipos de medición."},
+      {n:"10",t:"Confirmar relación primaria/secundaria conforme a placa. Verificar ausencia de alarmas anómalas."}
+    ]},
+    {title:"Condición Crítica",alert:"NUNCA abrir un secundario de TC energizado. El cortocircuito del secundario de TC durante el mantenimiento es OBLIGATORIO. Cualquier reparación mayor requiere intervención especializada."}
+  ]},
+  {num:"NUEVO",icon:"⚡",title:"Dispositivos de Protección contra Sobretensiones (DPS)",color:"#fb7185",isNew:true,sub:"El DPS no se repara: solo se verifica o se reemplaza",badge:"badge-new",badgeText:"Nuevo",
+   preview:["Inspección visual: grietas, deformaciones, quemaduras, decoloración","Indicador visual: verde = operativo, rojo = reemplazo obligatorio","Comprobar conexión a tierra del DPS (sin tierra NO protege)","Revisar señales al SCADA si posee contactos auxiliares"],
+   sections:[
+    {title:"Inspección Visual General",tasks:[
+      {n:"01",t:"Verificar integridad física del DPS: ausencia de grietas, deformaciones, quemaduras, decoloración, olor a material quemado. Estado del encapsulado y limpieza general."},
+      {n:"02",t:"Verificar indicador visual: Verde/Normal = operativo. ROJO / Fuera de servicio = REEMPLAZO OBLIGATORIO INMEDIATO."},
+      {n:"03",t:"Verificar funcionamiento de contactos de señalización remota (si posee) y señales al SCADA o relé."}
+    ]},
+    {title:"Revisión Eléctrica y Mecánica",tasks:[
+      {n:"04",t:"Verificar ajuste de tornillería (torque según fabricante), estado de conductores, ausencia de sulfatación, quemaduras u oxidación. Comprobar longitudes mínimas de conexión y trayectos directos sin bucles."},
+      {n:"05",t:"Verificar conexión firme del DPS a la red de tierra. Revisar continuidad eléctrica, corrosión y sección adecuada del conductor. Confirmar que el DPS esté conectado al punto equipotencial principal."},
+      {n:"⚠️",t:"Un DPS sin buena tierra NO PROTEGE."}
+    ]},
+    {title:"Criterios de Reemplazo",items:["Indicador visual indica falla","Presente daño físico visible","Se detectó actuación por sobretensión severa","Ha actuado repetidamente","El fabricante lo recomienda tras evento de rayo","Supera su vida útil"]},
+    {title:"Condición Crítica",alert:"El DPS NO SE REPARA. Solo se verifica o se reemplaza. El DPS retirado debe ROTULARSE como fuera de servicio y gestionarse como residuo especial."}
+  ]},
+  {num:"NUEVO",icon:"🛡️",title:"Relés de Protección",color:"#818cf8",isNew:true,sub:"Pruebas secundarias con inyección de corriente/tensión",badge:"badge-new",badgeText:"Nuevo",
+   preview:["Verificación montaje, limpieza y etiquetado correcto del relé","Confirmar alimentación auxiliar DC correcta (110/125/48 Vdc)","Comparar ajustes vigentes con estudios de protección","Pruebas funcionales: entradas, salidas, lógicas y comunicaciones"],
+   sections:[
+    {title:"Inspección Física y Borneras",tasks:[
+      {n:"01",t:"Verificar montaje firme, ausencia de golpes, sulfatación o humedad. Limpieza del relé y del tablero. Confirmar ventilación adecuada y etiquetado correcto."},
+      {n:"02",t:"Revisar apriete de borneras, identificación de conductores, estado del aislamiento. Verificar circuitos de TC y TP correctamente conectados y buen estado de circuitos de disparo."}
+    ]},
+    {title:"Verificación Eléctrica Preliminar",tasks:[
+      {n:"03",t:"Confirmar tensión auxiliar correcta: 110Vdc / 125Vdc / 48Vdc / AC según diseño. Verificar fusibles, Breakers y alarmas por falla de alimentación."},
+      {n:"04",t:"TC y TP asociados: confirmar relaciones correctas configuradas, polaridades adecuadas. Circuitos cerrados (especialmente TCs)."},
+      {n:"⚠️",t:"NUNCA abrir circuitos secundarios de TC."}
+    ]},
+    {title:"Revisión de Ajustes y Configuración",tasks:[
+      {n:"05",t:"Comparar ajustes del relé con estudios de protección vigentes y coordinación de protecciones. Verificar curvas, tiempos, zonas y bloqueos."},
+      {n:"06",t:"Confirmar fecha y versión del archivo de configuración. Confirmar que existe respaldo (backup) de ajustes. Cualquier cambio debe quedar documentado y aprobado."}
+    ]},
+    {title:"Pruebas Funcionales",tasks:[
+      {n:"07",t:"Pruebas de entradas: inyección de corriente y/o tensión. Verificar arranque, temporización y operación. Confirmar valores pickup y tiempos de operación."},
+      {n:"08",t:"Pruebas de salidas: verificar contactos de alarma y contactos de disparo (simulados). Confirmar señales al SCADA e indicaciones locales."},
+      {n:"09",t:"Pruebas lógicas: verificar interbloqueos, funciones de bloqueo, lógicas AND/OR y enclavamientos."},
+      {n:"10",t:"Pruebas de comunicación (si aplica): verificar Ethernet/Fibra óptica, IEC 61850, GOOSE/MMS. Confirmar reportes correctos. Validar hora y sincronización (GPS/SNTP/IRIGB)."},
+      {n:"11",t:"Pruebas integrales: pruebas extremo a extremo (líneas), pruebas diferenciales, comparación de corrientes. Pruebas con interruptor: verificar disparo real si está autorizado."}
+    ]},
+    {title:"Normalización y Puesta en Servicio",items:["Retiro de simulaciones","Habilitación de disparos reales","Confirmar señales normales en el relé","Coordinación con Centro de Control","Monitoreo inicial postpuesta en servicio"]}
+  ]},
+  {num:"NUEVO",icon:"🔆",title:"Bancos de Condensadores",color:"#fde68a",isNew:true,sub:"Medir tensión residual — solo intervenir cuando ≈ 0V",badge:"badge-new",badgeText:"Nuevo",
+   preview:["Inspección visual: abombamientos, fugas de dieléctrico, deformaciones","Confirmar descarga total antes de intervenir (tensión residual ≈ 0V)","Medición de capacitancia por unidad y por fase","Verificar protecciones: sobrecorriente, desequilibrio, sobrevoltaje"],
+   sections:[
+    {title:"Inspección Visual General",tasks:[
+      {n:"01",t:"Verificar condensadores: abombamientos, fugas de aceite o fluido dieléctrico, deformaciones, decoloración, olores extraños. Confirmar integridad de carcasa, aisladores y sellos."},
+      {n:"02",t:"Revisar estructura y montaje: soportes mecánicos, tornillería, anclajes. Verificar corrosión, aflojamientos y vibraciones."},
+      {n:"⚠️",t:"Cualquier condensador deformado o con fuga debe REEMPLAZARSE."}
+    ]},
+    {title:"Revisión Eléctrica del Banco",tasks:[
+      {n:"03",t:"Inspección de conectores, barras de interconexión y puentes. Limpieza y ajuste de tornillería. Verificación de puntos calientes si se dispone de termografía."},
+      {n:"04",t:"MEDIR TENSIÓN RESIDUAL: solo intervenir cuando sea ≈ 0V. Confirmar funcionamiento de resistencias de descarga y reactancias. Instalar tierras portátiles durante el mantenimiento."},
+      {n:"05",t:"Fusibles: inspeccionar estado físico y conformidad del calibre. Reemplazar fusibles deteriorados o incorrectos."}
+    ]},
+    {title:"Pruebas Eléctricas y Funcionales",tasks:[
+      {n:"06",t:"Medición de capacitancia: medir cada unidad y cada fase. Comparar con valores nominales. Desviaciones significativas indican degradación."},
+      {n:"07",t:"Medir corriente por fase y comparar equilibrio entre fases. Detectar sobreintensidades y desequilibrios."},
+      {n:"08",t:"Verificar protecciones: relés de sobrecorriente, protección por desequilibrio y protección por sobrevoltaje. Confirmar señales locales y remotas (SCADA)."}
+    ]},
+    {title:"Normalización y Puesta en Servicio",items:["Retiro de tierras portátiles","Confirmar banco totalmente descargado","Ajuste final de conexiones","Coordinación con Centro de Control","Energización controlada del banco","Medición postenergización: tensión, corriente y factor de potencia"]},
+    {title:"Condición Crítica",alert:"La tensión residual de los condensadores puede ser letal. NUNCA intervenir el banco sin confirmar tensión ≈ 0V e instalar tierras portátiles."}
+  ]},
+  {num:"NUEVO",icon:"🔌",title:"Cables XLPE 13,2 kV y 33 kV",color:"#6ee7b7",isNew:true,sub:"Inspección cubierta, terminales, pantalla metálica y puesta a tierra",badge:"badge-new",badgeText:"Nuevo",
+   preview:["Inspección visual cubierta exterior: grietas, cortes, humedad, radio de curvatura","Revisar terminales: cono de alivio, aisladores, sellos","Continuidad y puesta a tierra de pantalla metálica","Medición de resistencia de aislamiento (IR) a 5–10 kV DC"],
+   sections:[
+    {title:"Inspección Visual",tasks:[
+      {n:"01",t:"Inspección cubierta exterior: grietas, cortes, abrasión, hinchamientos, daños por roedores o humedad. Verificar radio de curvatura adecuado, ausencia de aplastamientos."},
+      {n:"02",t:"Revisar puntos de fijación y soportes. Verificar limpieza, integridad del aislamiento y correcta colocación del cono de alivio de campo en terminales."},
+      {n:"03",t:"Inspección de terminales: comprobar estado de conos premoldeados, aisladores, sellos y contracción en frío/calor. Verificar torque de conexiones (si aplica)."}
+    ]},
+    {title:"Pantalla Metálica y Puesta a Tierra",tasks:[
+      {n:"04",t:"Inspección de cinta de cobre, pantalla concéntrica y conexiones a tierra. Verificar continuidad de pantalla y ausencia de corrosión."},
+      {n:"05",t:"Confirmar conexión correcta: un extremo o doble extremo según diseño del sistema. Verificar sección adecuada del conductor de tierra."}
+    ]},
+    {title:"Pruebas Eléctricas",tasks:[
+      {n:"06",t:"Medición de resistencia de aislamiento (IR): 13,2 kV → 5-10 kV DC; 33 kV → 10 kV DC. Medir conductor–pantalla y pantalla–tierra. Registrar temperatura ambiente."},
+      {n:"07",t:"Medición de continuidad de pantalla metálica: comparar con valores teóricos e históricos. Valores elevados indican falsos contactos o cortes."},
+      {n:"08",t:"Pruebas VLF (solo si programado y autorizado): VLF AC a 0.1 Hz, usado para aceptación o diagnóstico."}
+    ]},
+    {title:"Mantenimiento Correctivo Menor",tasks:[
+      {n:"09",t:"Puede incluir: reparación de cubierta externa, reemplazo de terminales, recheo de empalmes defectuosos, corrección de puesta a tierra, re-aislamiento puntual."},
+      {n:"⚠️",t:"Cualquier reparación mayor requiere nueva consignación y pruebas eléctricas posteriores."}
+    ]},
+    {title:"Condición Crítica",alert:"Las pruebas VLF solo deben ejecutarse si están programadas y autorizadas. La pantalla metálica debe estar correctamente conectada a tierra para garantizar la seguridad del personal y el funcionamiento correcto de las protecciones."}
+  ]}
+];
+
+function buildTaskList(tasks){
+  return `<ul class="task-list">${tasks.map(t=>`<li><span class="task-num">${t.n}</span>${t.t}</li>`).join('')}</ul>`;
+}
+function buildChecklist(items){
+  return `<ul class="checklist">${items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+}
+
+function renderCards(){
+  const grid=document.getElementById('grid');
+  EQ.forEach((eq,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.style.setProperty('--accent-color',eq.color);
+    card.innerHTML=`
+      ${eq.isNew?'<div class="new-label">NUEVO</div>':''}
+      <div class="card-head">
+        <div class="card-icon">${eq.icon}</div>
+        <div class="card-meta">
+          <div class="card-num">PROCEDIMIENTO ${eq.num}</div>
+          <div class="card-title">${eq.title}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="tasks-preview">${eq.preview.map(t=>`<li>${t}</li>`).join('')}</ul>
+      </div>
+      <div class="card-footer">
+        <span class="badge ${eq.badge}">${eq.badgeText}</span>
+        <span class="more-btn">Ver detalle</span>
+      </div>`;
+    card.onclick=()=>openModal(i);
+    grid.appendChild(card);
+  });
+}
+
+function openModal(idx){
+  const eq=EQ[idx];
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('modal-stripe').style.background=eq.color;
+  document.getElementById('modal').style.setProperty('--modal-color',eq.color);
+  document.getElementById('modal-icon').textContent=eq.icon;
+  document.getElementById('modal-num').textContent=`Procedimiento ${eq.num}`;
+  document.getElementById('modal-title').textContent=eq.title;
+  document.getElementById('modal-sub').textContent=eq.sub;
+
+  const body=document.getElementById('modal-body');
+  body.innerHTML='';
+
+  eq.sections.forEach(sec=>{
+    const block=document.createElement('div');
+    block.className='section-block';
+    let html=`<h4>${sec.title}</h4>`;
+    if(sec.tasks)  html+=buildTaskList(sec.tasks);
+    if(sec.items)  html+=buildChecklist(sec.items);
+    if(sec.chips)  html+=`<div class="chips">${sec.chips.map((c,ci)=>`<span class="chip ${ci<2?'hl':''}">${c}</span>`).join('')}</div>`;
+    if(sec.epp)    html+=`<div class="epp-grid">${sec.epp.map(e=>`<div class="epp-item"><span>${e.ico}</span><span>${e.label}</span></div>`).join('')}</div>`;
+    if(sec.alert)  html+=`<div class="alert-box">⚠️ <span>${sec.alert}</span></div>`;
+    block.innerHTML=html;
+    body.appendChild(block);
+  });
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('overlay')){
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+renderCards();
+</script>
+</body>
+</html>
